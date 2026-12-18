@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page 4 — 10 Reasons</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="container">
+    <div class="step-header">
+      <span>Reasons close to my heart 💗</span>
+      <div class="step-bar">
+        <div class="step-fill" style="width: 50%;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="special-badge">Tap A Heart Box ✨</div>
+      <div class="hero-emoji">💗</div>
+      <h1>Reasons I Love You</h1>
+      <p class="lead">
+        Tap each box to reveal a genuine reason (<span id="reasonCounter">0</span>/10).
+      </p>
+
+      <div class="reasons-section-label">✦ Reason Cards — Click Any Box ✦</div>
+
+      <div class="reasons-grid">
+        {% for r in reasons %}
+          <button type="button" class="reason-card" data-reason="{{ r }}" onclick="revealReason(this)">
+            <span class="reason-badge">Reason #{{ loop.index }}</span>
+            <span class="reason-hint">Tap to open ♥</span>
+          </button>
+        {% endfor %}
+      </div>
+
+      <p class="lead" id="allReasonsDone" style="display: none; font-weight: 600; color: var(--accent-dark); margin-top: 12px;">
+        All 10 reasons unlocked — every single one is true. 💖
+      </p>
+
+      <div class="btn-group">
+        <a href="{{ url_for('memories') }}" class="btn btn-secondary">← Back</a>
+        <a href="{{ url_for('letter') }}" class="btn btn-primary btn-glow">
+          <span class="btn-heart">♥</span> Next →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page 6 — Quiz</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="container">
+    <div class="step-header">
+      <span>Let's play a little game 🎀</span>
+      <div class="step-bar">
+        <div class="step-fill" style="width: 75%;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="special-badge">Cute Couple Quiz ✨</div>
+      <div class="hero-emoji">🎀</div>
+      <h1>How Much Do You Know Me?</h1>
+      <p class="lead">5 cute questions — pick your answers and see the surprise replies.</p>
+
+      <form id="quizForm" class="quiz-box" data-total="{{ questions|length }}">
+        {% for item in questions %}
+          {% set q_index = loop.index0 %}
+          <div class="q-card">
+            <div class="q-title">{{ loop.index }}. {{ item.q }}</div>
+            {% for opt in item.options %}
+              <label class="q-option">
+                <input type="radio" name="q{{ q_index }}" value="{{ loop.index0 }}" />
+                <span>{{ opt }}</span>
+              </label>
+            {% endfor %}
+            <div class="q-reply" id="reply{{ q_index }}"></div>
+          </div>
+        {% endfor %}
+
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary btn-glow">
+            <span class="btn-heart">♥</span> Check Answers
+          </button>
+        </div>
+
+        <p class="quiz-score" id="quizScore"></p>
+      </form>
+
+      <div class="btn-group">
+        <a href="{{ url_for('letter') }}" class="btn btn-secondary">← Back</a>
+        <a href="{{ url_for('surprise') }}" class="btn btn-primary btn-glow">
+          <span class="btn-heart">♥</span> Next →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

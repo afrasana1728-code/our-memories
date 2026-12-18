@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page 1 — Welcome</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="container">
+    <div class="step-header">
+      <span>Made with love ✨</span>
+      <div class="step-bar">
+        <div class="step-fill" style="width: 12.5%;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="special-badge">💖 Special Day ✨</div>
+      <div class="hero-emoji">🧸🌸</div>
+      <h1>Hey My Love!</h1>
+      <p class="lead">A little corner of the internet, made just for you.</p>
+
+      <audio id="bgMusic" loop preload="none">
+        <source src="{{ url_for('static', filename='song.mp3') }}" type="audio/mpeg" />
+      </audio>
+
+      <div class="gate-box" id="dateGateBox">
+        <div class="gate-field">
+          <label for="yourDob">Enter your date of birth</label>
+          <input type="date" id="yourDob" required />
+        </div>
+
+        <div class="gate-field">
+          <label for="myDob">Enter my date of birth</label>
+          <input type="date" id="myDob" required />
+        </div>
+
+        <div class="gate-field">
+          <label for="ourDate">Enter our date</label>
+          <input type="date" id="ourDate" required />
+        </div>
+
+        <p class="gate-error" id="gateError" style="display: none;"></p>
+      </div>
+
+      <div class="btn-group">
+        <a href="{{ url_for('question') }}" class="btn btn-primary btn-glow" id="enterWorldBtn">
+          <span class="btn-heart">♥</span> Enter My World →
+        </a>
+        <button type="button" class="btn btn-secondary" id="musicToggleBtn">🎵 Music: Off</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

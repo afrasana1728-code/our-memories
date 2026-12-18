@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page 7 — Hidden Surprise</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="container">
+    <div class="step-header">
+      <span>One last secret before the end 🎁</span>
+      <div class="step-bar">
+        <div class="step-fill" style="width: 87.5%;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="special-badge">Locked With Love ✨</div>
+      <div class="gift-icon" id="giftBox" onclick="openGiftBox()" title="Tap to open">🎁</div>
+      <h1>Hidden Surprise</h1>
+      <p class="lead" id="surpriseHint">Tap the closed gift box above to unwrap your secret message.</p>
+
+      <div class="key-badge" aria-hidden="true">🗝️ Secret Unlocked</div>
+
+      <div class="surprise-reveal" id="surpriseReveal">
+        <h3>✨ Special Reveal ✨</h3>
+        <p>
+          Out of every blessing life could ever place in my hands, finding you and being loved by you is the greatest gift I have ever known. You carry a quiet warmth that heals my tired days, a gentle strength that steady my heart, and a love so real that it makes me tear up just thinking how lucky I am to call you mine. No matter where time takes us, you will always be the deepest truth in my heart.
+        </p>
+      </div>
+
+      <div class="btn-group">
+        <a href="{{ url_for('quiz') }}" class="btn btn-secondary">← Back</a>
+        <a href="{{ url_for('forever') }}" class="btn btn-primary btn-glow">
+          <span class="btn-heart">♥</span> Next →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

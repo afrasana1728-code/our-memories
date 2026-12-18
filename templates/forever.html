@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page 8 — Forever & Always</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="container">
+    <div class="step-header">
+      <span>Where my heart always stays 💖</span>
+      <div class="step-bar">
+        <div class="step-fill" style="width: 100%;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="special-badge">Today, Tomorrow & Always ✨</div>
+      <div class="hero-emoji">💖</div>
+      <h1>Forever & Always</h1>
+      <p class="lead forever-message">
+        Through every season, every high, and every quiet moment in between, my heart chooses you over and over again—today, tomorrow, and always.
+      </p>
+
+      <div class="song-box">
+        <div class="song-title">♫ Un Vizhigalil — From Maan Karate</div>
+        <audio id="bgMusic" controls loop preload="metadata">
+          <source src="{{ url_for('static', filename='song.mp3') }}" type="audio/mpeg" />
+        </audio>
+      </div>
+
+      <div class="btn-group">
+        <a href="{{ url_for('surprise') }}" class="btn btn-secondary">← Back</a>
+        <a href="{{ url_for('index') }}" class="btn btn-primary btn-glow">
+          Start Again ↻
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script>
+    (function () {
+      const songAudio = document.getElementById("bgMusic");
+      if (!songAudio) return;
+
+      songAudio.addEventListener("play", () => {
+        if (window.stepBgm) {
+          window.stepBgm.pauseForSong();
+        }
+      });
+
+      songAudio.addEventListener("pause", () => {
+        if (!songAudio.ended && window.stepBgm) {
+          window.stepBgm.resumeAfterSong();
+        }
+      });
+
+      songAudio.addEventListener("ended", () => {
+        if (window.stepBgm) {
+          window.stepBgm.resumeAfterSong();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

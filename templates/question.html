@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page 2 — A Small Question</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="container">
+    <div class="step-header">
+      <span>A little question for you 💌</span>
+      <div class="step-bar">
+        <div class="step-fill" style="width: 25%;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="special-badge">Secret Envelope ✨</div>
+      <div class="hero-emoji">💌</div>
+      <h1>Are you ready for a surprise?</h1>
+      <p class="lead" id="questionSub">A few sweet little surprises are waiting inside for you.</p>
+
+      <div class="btn-group">
+        <a href="{{ url_for('memories') }}" class="btn btn-primary btn-glow">
+          <span class="btn-heart">♥</span> Yes, Let's Go!
+        </a>
+        <button type="button" class="btn btn-primary btn-glow" id="noBtn">No 😅</button>
+      </div>
+
+      <div class="btn-group">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">← Back</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

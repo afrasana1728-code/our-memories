@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page 3 — Our Memories</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="container">
+    <div class="step-header">
+      <span>Captured moments with you 📸</span>
+      <div class="step-bar">
+        <div class="step-fill" style="width: 37.5%;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="special-badge">Memory Scrapbook ✨</div>
+      <div class="hero-emoji">📸</div>
+      <h1>Our Memories</h1>
+      <p class="lead">Every frame holds a piece of my heart and a smile I never want to lose.</p>
+
+      <div class="memories-list">
+        {% for m in memories %}
+          <div class="memory-item polaroid-card">
+            <div class="polaroid-photo-wrap">
+              <img src="{{ url_for('static', filename=m.img) }}" alt="{{ m.title }}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+              <div class="photo-placeholder">
+                <span>📷 {{ m.img }}</span>
+                <small>Drop photo in static/images</small>
+              </div>
+            </div>
+            <div class="memory-caption">
+              <h3>{{ m.title }}</h3>
+              <p>{{ m.caption }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="milestones-box">
+        <h3 class="milestones-title">Dates To Remember</h3>
+        <div class="milestone-list">
+          <div class="milestone-row">
+            <span>First Meet &amp; First Hug</span>
+            <strong>07 / 06 / 2026</strong>
+          </div>
+          <div class="milestone-row">
+            <span>First Kiss</span>
+            <strong>09 / 06 / 2026</strong>
+          </div>
+          <div class="milestone-row">
+            <span>First Walk Together</span>
+            <strong>23 / 09 / 2026</strong>
+          </div>
+          <div class="milestone-row">
+            <span>First "I Love You"</span>
+            <strong>29 / 09 / 2026</strong>
+          </div>
+          <div class="milestone-row">
+            <span>First Outing, Pic &amp; Hand Hold</span>
+            <strong>17 / 10 / 2026</strong>
+          </div>
+          <div class="milestone-row">
+            <span>Love Journey Started (After 8 Yrs Friendship)</span>
+            <strong>21 / 11 / 2026</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <a href="{{ url_for('question') }}" class="btn btn-secondary">← Back</a>
+        <a href="{{ url_for('reasons') }}" class="btn btn-primary btn-glow">
+          <span class="btn-heart">♥</span> Next →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
